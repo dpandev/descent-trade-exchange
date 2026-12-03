@@ -1,6 +1,7 @@
 import { Alert, Keyboard, Platform, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RoundedButton, ElementView, LabelledInputField, KeyboardAvoidingView, Text } from '../../components/Themed';
+import { RoundedButton, ElementView, KeyboardAvoidingView, Text } from '../../components/Themed';
+import LabeledInput from '../../components/atoms/inputs/LabeledInput';
 import { RootStackParamList } from '../../types';
 import { useState } from 'react';
 import { Auth } from 'aws-amplify';
@@ -76,42 +77,44 @@ export default function ForgotPasswordModal({
           <ElementView style={styles.root}>
             <Text>Enter your new password</Text>
             <ElementView style={styles.form}>
-              <LabelledInputField 
+              <LabeledInput 
                 value={password}
-                setValue={setPassword}
+                onChangeText={setPassword}
                 onSubmitEditing={Keyboard.dismiss}
                 label={'Password'}
-                labelStyles={styles.label}
+                labelStyle={styles.label}
                 placeholder={'password'}
                 placeholderTextColor={styles.inputContainer.borderBottomColor}
                 textContentType={'password'}
-                componentStyles={styles.inputContainer}
-                inputStyles={{ color: 'white' }}
+                secureTextEntry={true}
+                viewStyle={styles.inputContainer}
+                style={{ color: 'white' }}
                 selectionColor={styles.label.color}
               />
-              <LabelledInputField 
+              <LabeledInput 
                 value={confirmPassword}
-                setValue={setConfirmPassword}
+                onChangeText={setConfirmPassword}
                 onSubmitEditing={Keyboard.dismiss}
                 label={'Confirm Password'}
-                labelStyles={styles.label}
+                labelStyle={styles.label}
                 placeholder={'password'}
                 placeholderTextColor={styles.inputContainer.borderBottomColor}
                 textContentType={'password'}
-                componentStyles={styles.inputContainer}
-                inputStyles={{ color: 'white' }}
+                secureTextEntry={true}
+                viewStyle={styles.inputContainer}
+                style={{ color: 'white' }}
                 selectionColor={styles.label.color}
               />
-              <LabelledInputField 
+              <LabeledInput 
                 value={code}
-                setValue={setCode}
+                onChangeText={setCode}
                 onSubmitEditing={Keyboard.dismiss}
                 label={'Confirm Code'}
-                labelStyles={styles.label}
+                labelStyle={styles.label}
                 placeholder={'012345'}
                 placeholderTextColor={styles.inputContainer.borderBottomColor}
-                componentStyles={styles.inputContainer}
-                inputStyles={{ color: 'white' }}
+                viewStyle={styles.inputContainer}
+                style={{ color: 'white' }}
                 selectionColor={styles.label.color}
               />
               <RoundedButton onPress={onPressSubmit}>
@@ -136,18 +139,18 @@ export default function ForgotPasswordModal({
         <ElementView style={styles.root}>
           <Text>Enter your email to reset your password</Text>
           <ElementView style={styles.form}>
-            <LabelledInputField 
+            <LabeledInput 
               value={email}
-              setValue={setEmail}
+              onChangeText={setEmail}
               onSubmitEditing={Keyboard.dismiss}
               label={'Email'}
-              labelStyles={styles.label}
+              labelStyle={styles.label}
               placeholder={'yourname@example.com'}
               placeholderTextColor={styles.inputContainer.borderBottomColor}
               textContentType={'emailAddress'}
               keyboardAppearance={'dark'}
-              componentStyles={styles.inputContainer}
-              inputStyles={{ color: 'white' }}
+              viewStyle={styles.inputContainer}
+              style={{ color: 'white' }}
               selectionColor={styles.label.color}
             />
             <RoundedButton onPress={onPressSubmit}>

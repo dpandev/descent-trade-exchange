@@ -1,6 +1,6 @@
 import { Alert, Keyboard } from 'react-native';
 import React, { useState } from 'react';
-import { LabelledInputFieldProps } from '../../components/Themed';
+import { LabeledInputProps } from '../../components/atoms/inputs/LabeledInput';
 import DialogInputModal from '../../components/molecules/DialogInputModal';
 import { useAuthContext } from '../../hooks/AuthContext';
 import { API, graphqlOperation } from 'aws-amplify';
@@ -18,9 +18,9 @@ export default function ChangeDisplayName({ visible, setVisible }: ModalProps) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { user } = useAuthContext();
 
-  const labelProps: LabelledInputFieldProps = {
+  const labelProps: LabeledInputProps = {
     value: username,
-    setValue: setUsername,
+    onChangeText: setUsername,
     onSubmitEditing: Keyboard.dismiss,
     placeholder: 'Enter a new username...',
   }

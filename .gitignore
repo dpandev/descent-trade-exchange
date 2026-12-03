@@ -65,3 +65,5 @@ amplifytools.xcconfig
 #amplify-do-not-edit-end
 
 eas.json
+# Amplify environment details (AWS account, stack and role identifiers)
+amplify/team-provider-info.json

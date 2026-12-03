@@ -48,7 +48,7 @@ export const AuthProvider: FC<AuthContextProps> = ({ children }) => {
         case 'signIn':
           setUser({ id: data.signInUserSession.accessToken.payload.sub });
           break;
-        case 'autoSign':
+        case 'autoSignIn':
           setUser({ id: data.signInUserSession.accessToken.payload.sub });
           break;
         case 'signOut':

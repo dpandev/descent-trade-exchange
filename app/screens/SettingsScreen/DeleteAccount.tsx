@@ -46,10 +46,11 @@ const DeleteAccount = ({ visible, setVisible }: ModalProps) => {
   const deleteAccount = async (): Promise<void> => {
     if (!user) return;
     try{
-      setIsLoading(true);
       validateUserEntry();
-      deleteUserData();
+      setIsLoading(true);
+      await deleteUserData();
       await Auth.deleteUser();
+      Alert.alert('Your account has been deleted.');
     } catch(error: any) {
       if (error.message) {
         Alert.alert(error.message);
@@ -58,7 +59,6 @@ const DeleteAccount = ({ visible, setVisible }: ModalProps) => {
       }
     } finally {
       setIsLoading(false);
-      Alert.alert('Your account has been deleted.');
     }
   }
 

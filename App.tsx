@@ -12,7 +12,7 @@ Amplify.configure(awsExports);
 
 const productionRedirectSignIn = process.env.EXPO_PUBLIC_PRODUCTION_REDIRECT_SIGNIN;
 const productionRedirectSignOut = process.env.EXPO_PUBLIC_PRODUCTION_REDIRECT_SIGNOUT;
-const localRedirectSignIn = process.env.EXPO_PUBLIC_LOCAL_REDIRECT_SIGNOUT;
+const localRedirectSignIn = process.env.EXPO_PUBLIC_LOCAL_REDIRECT_SIGNIN;
 const localRedirectSignOut = process.env.EXPO_PUBLIC_LOCAL_REDIRECT_SIGNOUT;
 
 async function urlOpener(url: string, redirectUrl: string) {
